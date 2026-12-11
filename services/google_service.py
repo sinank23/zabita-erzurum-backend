@@ -204,6 +204,8 @@ async def search_google_places(
             # bir hata olursa backend terminaline hata mesajını yazdırıyoruz.
             print(f"Google işletme araması sırasında hata oluştu: {e}")
 
+            print("GOOGLE HATA DETAYI:", getattr(getattr(e, "response", None), "text", ""))
+
             # Uygulamanın tamamen çökmesini önlemek için boş liste döndürüyoruz.
             return []
 
